@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Examen - Verbos Irregulares</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f2f2f0; color: #1a1a1a; min-height: 100vh; padding: 16px; }
+  .container { max-width: 540px; margin: 0 auto; }
+
+  .app-header { margin-bottom: 20px; }
+  .app-header h1 { font-size: 22px; font-weight: 700; }
+  .app-header p { font-size: 13px; color: #777; margin-top: 2px; }
+
+  /* MODE BUTTONS */
+  .mode-selector { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .mode-btn { display: flex; align-items: center; gap: 14px; background: #fff; border: 1.5px solid #e0e0e0; border-radius: 12px; padding: 14px 16px; cursor: pointer; text-align: left; color: #1a1a1a; font-size: 15px; font-weight: 500; transition: border-color 0.2s, background 0.2s; width: 100%; }
+  .mode-btn .icon { font-size: 26px; min-width: 32px; text-align: center; }
+  .mode-btn .mode-desc { font-size: 12px; color: #888; font-weight: 400; margin-top: 1px; }
+  .mode-btn.active { border: 2px solid #1D9E75; background: #f0faf6; }
+  .mode-btn.active .mode-title { color: #0F6E56; }
+
+  /* PROGRESS */
+  .top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+  .q-counter { font-size: 13px; color: #666; }
+  .timer-badge { font-size: 13px; background: #fff; border: 1px solid #e0e0e0; border-radius: 999px; padding: 4px 12px; color: #555; }
+  .progress-bar-bg { background: #e0e0e0; border-radius: 999px; height: 6px; margin-bottom: 16px; }
+  .progress-bar-fill { background: #1D9E75; height: 6px; border-radius: 999px; transition: width 0.4s; }
+
+  /* QUESTION CARD */
+  .question-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; padding: 20px 16px; margin-bottom: 14px; }
+  .verb-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
+  .verb-main { font-size: 30px; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; }
+  .fields-col { display: flex; flex-direction: column; gap: 16px; }
+  .field-wrap label { font-size: 12px; color: #666; display: block; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+  .field-wrap input {
+    width: 100%;
+    border: 1.5px solid #ddd;
+    border-radius: 10px;
+    padding: 14px 14px;
+    font-size: 18px;
+    outline: none;
+    transition: border-color 0.2s;
+    background: #fafafa;
+    -webkit-appearance: none;
+  }
+  .field-wrap input:focus { border-color: #1D9E75; background: #fff; }
+  .field-wrap input.correct { border-color: #1D9E75 !important; background: #edfaf4; color: #0F6E56; }
+  .field-wrap input.wrong { border-color: #E24B4A !important; background: #fff0f0; color: #A32D2D; }
+  .field-wrap input:disabled { opacity: 1; }
+  .answer-hint { font-size: 13px; margin-top: 6px; min-height: 18px; font-weight: 500; }
+  .answer-hint.correct { color: #0F6E56; }
+  .answer-hint.wrong { color: #A32D2D; }
+
+  /* BUTTONS */
+  .btn-row { display: flex; gap: 10px; margin-top: 6px; }
+  .btn-primary { flex: 1; background: #1D9E75; color: white; border: none; border-radius: 10px; padding: 16px; font-size: 16px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .btn-primary:active { background: #0F6E56; }
+  .btn-secondary { flex: 1; background: #fff; border: 1.5px solid #ccc; border-radius: 10px; padding: 16px; font-size: 16px; cursor: pointer; color: #333; font-weight: 500; -webkit-tap-highlight-color: transparent; }
+  .btn-secondary:active { background: #f0f0f0; }
+  .btn-start { width: 100%; background: #1D9E75; color: white; border: none; border-radius: 12px; padding: 18px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 4px; -webkit-tap-highlight-color: transparent; }
+  .btn-start:active { background: #0F6E56; }
+
+  /* RESULTS */
+  .score-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; padding: 24px 16px; text-align: center; }
+  .emoji-big { font-size: 52px; margin-bottom: 8px; }
+  .score-big { font-size: 44px; font-weight: 800; margin-bottom: 4px; }
+  .score-green { color: #1D9E75; }
+  .score-amber { color: #BA7517; }
+  .score-red { color: #A32D2D; }
+  .score-msg { font-size: 15px; color: #555; margin-bottom: 4px; }
+  .time-taken { font-size: 13px; color: #999; margin-bottom: 20px; }
+  .results-scroll { max-height: 300px; overflow-y: auto; margin-bottom: 20px; text-align: left; border-top: 1px solid #f0f0f0; padding-top: 12px; }
+  .result-row { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #f5f5f5; }
+  .result-icon { min-width: 22px; font-size: 16px; }
+  .result-verb { min-width: 72px; font-weight: 700; }
+  .result-detail { flex: 1; color: #555; font-size: 13px; }
+  .result-detail .wrong-answer { color: #A32D2D; }
+  .result-detail .right-answer { color: #0F6E56; }
+
+  .info-box { background: #f0faf6; border: 1px solid #b2e0d0; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #0F6E56; margin-bottom: 16px; }
+  .dad-msg { background: linear-gradient(135deg, #1a3a2a 0%, #0F6E56 100%); border-radius: 14px; padding: 20px 18px; margin-bottom: 16px; }
+  .dad-msg-header { font-size: 13px; font-weight: 700; color: #9FE1CB; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .dad-msg-text { font-size: 15px; color: #f0faf6; line-height: 1.7; margin-bottom: 12px; }
+  .dad-msg-firma { font-size: 14px; color: #9FE1CB; font-weight: 600; text-align: right; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- INICIO -->
+  <div id="screen-start">
+    <div class="app-header">
+      <h1>Verbos Irregulares</h1>
+      <p>Examen de práctica · Inglés</p>
+    </div>
+    <div class="dad-msg">
+  <div class="dad-msg-header">⚽ Para Aslan</div>
+  <p class="dad-msg-text">Hijo, este examen lo hice yo para ti. Así como en el fútbol cada entrenamiento te hace mejor jugador, cada cosa que estudias hoy te acerca más a quien quieres ser. Creo en ti con todo mi corazón — y cuando tú también creas en ti mismo, no habrá nada que no puedas lograr. Demuéstrate a ti mismo lo que vales. ¡Tú puedes, campeón! 💪</p>
+  <div class="dad-msg-firma">Con todo mi amor, tu papá 🏆</div>
+</div>
+<div class="info-box">Se te dará el infinitivo y deberás escribir las formas faltantes correctamente.</div>
+    <p style="font-size:13px;color:#666;margin-bottom:10px;font-weight:600;">Elige el modo:</p>
+    <div class="mode-selector">
+      <button class="mode-btn active" onclick="selectMode('full')" id="btn-full">
+        <span class="icon">📋</span>
+        <div>
+          <div class="mode-title">Examen completo</div>
+          <div class="mode-desc">Los 24 verbos de la lista</div>
+        </div>
+      </button>
+      <button class="mode-btn" onclick="selectMode('random10')" id="btn-random10">
+        <span class="icon">🎲</span>
+        <div>
+          <div class="mode-title">Aleatorio (10)</div>
+          <div class="mode-desc">10 verbos distintos cada vez</div>
+        </div>
+      </button>
+      <button class="mode-btn" onclick="selectMode('pastonly')" id="btn-pastonly">
+        <span class="icon">⏱️</span>
+        <div>
+          <div class="mode-title">Solo Past Simple</div>
+          <div class="mode-desc">Practica una columna a la vez</div>
+        </div>
+      </button>
+    </div>
+    <button class="btn-start" onclick="startExam()">▶ Comenzar examen</button>
+  </div>
+
+  <!-- EXAMEN -->
+  <div id="screen-exam" style="display:none;">
+    <div class="top-row">
+      <span class="q-counter" id="q-counter">Pregunta 1 de 24</span>
+      <span class="timer-badge">⏱ <span id="timer-val">0:00</span></span>
+    </div>
+    <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
+    <div id="questions-container"></div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="checkAnswers()" id="btn-check">Verificar</button>
+      <button class="btn-secondary" id="btn-next" style="display:none" onclick="nextQuestion()">Siguiente →</button>
+    </div>
+  </div>
+
+  <!-- RESULTADOS -->
+  <div id="screen-results" style="display:none;">
+    <div class="score-card">
+      <div class="emoji-big" id="score-emoji"></div>
+      <div id="score-num" class="score-big"></div>
+      <div class="score-msg" id="score-msg"></div>
+      <div class="time-taken" id="time-taken"></div>
+      <div class="results-scroll" id="results-detail"></div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="restartExam()">↺ Reintentar</button>
+        <button class="btn-secondary" onclick="goHome()">⌂ Inicio</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+const ALL_VERBS = [
+  {inf:'be', ps:'was/were', pp:'been'},
+  {inf:'become', ps:'became', pp:'become'},
+  {inf:'begin', ps:'began', pp:'begun'},
+  {inf:'blow', ps:'blew', pp:'blown'},
+  {inf:'break', ps:'broke', pp:'broken'},
+  {inf:'bring', ps:'brought', pp:'brought'},
+  {inf:'build', ps:'built', pp:'built'},
+  {inf:'buy', ps:'bought', pp:'bought'},
+  {inf:'catch', ps:'caught', pp:'caught'},
+  {inf:'choose', ps:'chose', pp:'chosen'},
+  {inf:'come', ps:'came', pp:'come'},
+  {inf:'cost', ps:'cost', pp:'cost'},
+  {inf:'do', ps:'did', pp:'done'},
+  {inf:'draw', ps:'drew', pp:'drawn'},
+  {inf:'drink', ps:'drank', pp:'drunk'},
+  {inf:'drive', ps:'drove', pp:'driven'},
+  {inf:'eat', ps:'ate', pp:'eaten'},
+  {inf:'fall', ps:'fell', pp:'fallen'},
+  {inf:'feed', ps:'fed', pp:'fed'},
+  {inf:'feel', ps:'felt', pp:'felt'},
+  {inf:'fight', ps:'fought', pp:'fought'},
+  {inf:'find', ps:'found', pp:'found'},
+  {inf:'fly', ps:'flew', pp:'flown'},
+  {inf:'forget', ps:'forgot', pp:'forgotten'},
+];
+
+let mode='full', verbs=[], currentIdx=0, results=[], timerInterval=null, startTime=null, pastOnlyMode=false;
+
+function selectMode(m){
+  mode=m;
+  document.querySelectorAll('.mode-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('btn-'+m).classList.add('active');
+}
+
+function shuffle(arr){
+  let a=[...arr];
+  for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function startExam(){
+  verbs = mode==='random10' ? shuffle([...ALL_VERBS]).slice(0,10) : shuffle([...ALL_VERBS]);
+  pastOnlyMode = mode==='pastonly';
+  currentIdx=0; results=[];
+  document.getElementById('screen-start').style.display='none';
+  document.getElementById('screen-exam').style.display='block';
+  startTime=Date.now();
+  timerInterval=setInterval(updateTimer,1000);
+  renderQuestion();
+}
+
+function updateTimer(){
+  let e=Math.floor((Date.now()-startTime)/1000);
+  let m=Math.floor(e/60),s=e%60;
+  document.getElementById('timer-val').textContent=m+':'+(s<10?'0':'')+s;
+}
+
+function renderQuestion(){
+  const v=verbs[currentIdx], total=verbs.length;
+  document.getElementById('q-counter').textContent='Pregunta '+(currentIdx+1)+' de '+total;
+  document.getElementById('prog-fill').style.width=((currentIdx/total)*100)+'%';
+  document.getElementById('btn-check').style.display='inline-block';
+  document.getElementById('btn-next').style.display='none';
+
+  let html='<div class="question-card">';
+  html+='<div class="verb-label">Infinitivo</div>';
+  html+='<div class="verb-main">'+v.inf+'</div>';
+  html+='<div class="fields-col">';
+  html+='<div class="field-wrap"><label>Past Simple</label><input type="text" id="inp-ps" placeholder="escribe aquí..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="answer-hint" id="hint-ps"></div></div>';
+  if(!pastOnlyMode){
+    html+='<div class="field-wrap"><label>Past Participle</label><input type="text" id="inp-pp" placeholder="escribe aquí..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="answer-hint" id="hint-pp"></div></div>';
+  }
+  html+='</div></div>';
+  document.getElementById('questions-container').innerHTML=html;
+
+  setTimeout(()=>{
+    const ps=document.getElementById('inp-ps');
+    const pp=document.getElementById('inp-pp');
+    if(ps){
+      ps.focus();
+      ps.addEventListener('keydown',e=>{
+        if(e.key==='Enter'){ if(pp && document.activeElement===ps){ pp.focus(); } else { checkAnswers(); } }
+      });
+    }
+    if(pp){ pp.addEventListener('keydown',e=>{ if(e.key==='Enter') checkAnswers(); }); }
+  },80);
+}
+
+function normalize(s){ return s.trim().toLowerCase().replace(/\s+/g,' '); }
+
+function checkAnswers(){
+  const v=verbs[currentIdx];
+  const psInp=document.getElementById('inp-ps');
+  const ppInp=document.getElementById('inp-pp');
+  const psVal=normalize(psInp?psInp.value:'');
+  const ppVal=normalize(ppInp?ppInp.value:'');
+  const psOk=psVal===normalize(v.ps);
+  const ppOk=pastOnlyMode?true:(ppVal===normalize(v.pp));
+
+  if(psInp){
+    psInp.classList.toggle('correct',psOk);
+    psInp.classList.toggle('wrong',!psOk);
+    psInp.disabled=true;
+    const h=document.getElementById('hint-ps');
+    h.className='answer-hint '+(psOk?'correct':'wrong');
+    h.textContent=psOk?'✓ Correcto':'✗ Correcto: '+v.ps;
+  }
+  if(ppInp&&!pastOnlyMode){
+    ppInp.classList.toggle('correct',ppOk);
+    ppInp.classList.toggle('wrong',!ppOk);
+    ppInp.disabled=true;
+    const h=document.getElementById('hint-pp');
+    h.className='answer-hint '+(ppOk?'correct':'wrong');
+    h.textContent=ppOk?'✓ Correcto':'✗ Correcto: '+v.pp;
+  }
+
+  results.push({verb:v,psOk,ppOk,psVal,ppVal});
+  document.getElementById('btn-check').style.display='none';
+  document.getElementById('btn-next').style.display='inline-block';
+  document.getElementById('btn-next').textContent=currentIdx<verbs.length-1?'Siguiente →':'Ver resultados';
+}
+
+function nextQuestion(){
+  currentIdx++;
+  if(currentIdx>=verbs.length) showResults();
+  else renderQuestion();
+}
+
+function showResults(){
+  clearInterval(timerInterval);
+  let e=Math.floor((Date.now()-startTime)/1000);
+  let m=Math.floor(e/60),s=e%60;
+  document.getElementById('screen-exam').style.display='none';
+  document.getElementById('screen-results').style.display='block';
+
+  let correct=results.filter(r=>r.psOk&&r.ppOk).length;
+  let total=results.length;
+  let pct=Math.round((correct/total)*100);
+
+  const scoreEl=document.getElementById('score-num');
+  scoreEl.textContent=correct+'/'+total+' ('+pct+'%)';
+  scoreEl.className='score-big '+(pct>=80?'score-green':pct>=60?'score-amber':'score-red');
+  document.getElementById('score-emoji').textContent=pct===100?'🏆':pct>=80?'⭐':pct>=60?'📚':'💪';
+  document.getElementById('score-msg').textContent=pct===100?'¡Perfecto! Estás listo para el examen.':pct>=80?'¡Muy bien, casi lo tienes todo!':pct>=60?'Bien, repasa los que fallaste.':'Sigue practicando, ¡tú puedes!';
+  document.getElementById('time-taken').textContent='Tiempo total: '+m+':'+(s<10?'0':'')+s;
+
+  let html='';
+  results.forEach(r=>{
+    const ok=r.psOk&&r.ppOk;
+    html+='<div class="result-row">';
+    html+='<span class="result-icon">'+(ok?'✅':'❌')+'</span>';
+    html+='<span class="result-verb">'+r.verb.inf+'</span>';
+    html+='<span class="result-detail">';
+    if(!r.psOk) html+='<span class="wrong-answer">'+( r.psVal||'—')+' → </span><span class="right-answer">'+r.verb.ps+'</span> &nbsp;';
+    if(!r.ppOk&&!pastOnlyMode) html+='<span class="wrong-answer">'+(r.ppVal||'—')+' → </span><span class="right-answer">'+r.verb.pp+'</span>';
+    if(ok) html+='<span class="right-answer">'+r.verb.ps+' · '+r.verb.pp+'</span>';
+    html+='</span></div>';
+  });
+  document.getElementById('results-detail').innerHTML=html;
+}
+
+function restartExam(){
+  document.getElementById('screen-results').style.display='none';
+  clearInterval(timerInterval);
+  startExam();
+}
+
+function goHome(){
+  document.getElementById('screen-results').style.display='none';
+  document.getElementById('screen-start').style.display='block';
+  clearInterval(timerInterval);
+}
+</script>
+</body>
+</html>

@@ -8,43 +8,31 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f2f2f0; color: #1a1a1a; min-height: 100vh; padding: 16px; }
   .container { max-width: 540px; margin: 0 auto; }
-
   .app-header { margin-bottom: 20px; }
   .app-header h1 { font-size: 22px; font-weight: 700; }
   .app-header p { font-size: 13px; color: #777; margin-top: 2px; }
-
-  /* MODE BUTTONS */
   .mode-selector { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
   .mode-btn { display: flex; align-items: center; gap: 14px; background: #fff; border: 1.5px solid #e0e0e0; border-radius: 12px; padding: 14px 16px; cursor: pointer; text-align: left; color: #1a1a1a; font-size: 15px; font-weight: 500; transition: border-color 0.2s, background 0.2s; width: 100%; }
   .mode-btn .icon { font-size: 26px; min-width: 32px; text-align: center; }
   .mode-btn .mode-desc { font-size: 12px; color: #888; font-weight: 400; margin-top: 1px; }
   .mode-btn.active { border: 2px solid #1D9E75; background: #f0faf6; }
   .mode-btn.active .mode-title { color: #0F6E56; }
-
-  /* PROGRESS */
   .top-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .q-counter { font-size: 13px; color: #666; }
   .timer-badge { font-size: 13px; background: #fff; border: 1px solid #e0e0e0; border-radius: 999px; padding: 4px 12px; color: #555; }
   .progress-bar-bg { background: #e0e0e0; border-radius: 999px; height: 6px; margin-bottom: 16px; }
   .progress-bar-fill { background: #1D9E75; height: 6px; border-radius: 999px; transition: width 0.4s; }
-
-  /* QUESTION CARD */
   .question-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; padding: 20px 16px; margin-bottom: 14px; }
-  .verb-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 4px; }
-  .verb-main { font-size: 30px; font-weight: 700; color: #1a1a1a; margin-bottom: 20px; }
+  .verb-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; }
+  .verb-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .verb-main { font-size: 30px; font-weight: 700; color: #1a1a1a; }
+  .speak-btn { display: flex; align-items: center; justify-content: center; background: #f0faf6; border: 1.5px solid #b2e0d0; border-radius: 999px; width: 38px; height: 38px; cursor: pointer; font-size: 18px; flex-shrink: 0; transition: background 0.2s, transform 0.1s; -webkit-tap-highlight-color: transparent; }
+  .speak-btn:active { background: #c8efe3; transform: scale(0.93); }
+  .speak-btn.speaking { background: #1D9E75; border-color: #1D9E75; animation: pulse 0.8s infinite; }
+  @keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.12);} }
   .fields-col { display: flex; flex-direction: column; gap: 16px; }
   .field-wrap label { font-size: 12px; color: #666; display: block; margin-bottom: 6px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-  .field-wrap input {
-    width: 100%;
-    border: 1.5px solid #ddd;
-    border-radius: 10px;
-    padding: 14px 14px;
-    font-size: 18px;
-    outline: none;
-    transition: border-color 0.2s;
-    background: #fafafa;
-    -webkit-appearance: none;
-  }
+  .field-wrap input { width: 100%; border: 1.5px solid #ddd; border-radius: 10px; padding: 14px 14px; font-size: 18px; outline: none; transition: border-color 0.2s; background: #fafafa; -webkit-appearance: none; }
   .field-wrap input:focus { border-color: #1D9E75; background: #fff; }
   .field-wrap input.correct { border-color: #1D9E75 !important; background: #edfaf4; color: #0F6E56; }
   .field-wrap input.wrong { border-color: #E24B4A !important; background: #fff0f0; color: #A32D2D; }
@@ -53,7 +41,14 @@
   .answer-hint.correct { color: #0F6E56; }
   .answer-hint.wrong { color: #A32D2D; }
 
-  /* BUTTONS */
+  /* Answer reveal row with speak buttons */
+  .answer-reveal { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #f0f0f0; }
+  .answer-reveal-row { display: flex; align-items: center; gap: 10px; }
+  .answer-reveal-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 0.5px; min-width: 110px; }
+  .answer-reveal-word { font-size: 16px; font-weight: 600; color: #0F6E56; flex: 1; }
+  .speak-btn-sm { display: flex; align-items: center; justify-content: center; background: #f0faf6; border: 1.5px solid #b2e0d0; border-radius: 999px; width: 32px; height: 32px; cursor: pointer; font-size: 15px; flex-shrink: 0; transition: background 0.2s; -webkit-tap-highlight-color: transparent; }
+  .speak-btn-sm:active { background: #c8efe3; }
+
   .btn-row { display: flex; gap: 10px; margin-top: 6px; }
   .btn-primary { flex: 1; background: #1D9E75; color: white; border: none; border-radius: 10px; padding: 16px; font-size: 16px; font-weight: 600; cursor: pointer; -webkit-tap-highlight-color: transparent; }
   .btn-primary:active { background: #0F6E56; }
@@ -61,8 +56,6 @@
   .btn-secondary:active { background: #f0f0f0; }
   .btn-start { width: 100%; background: #1D9E75; color: white; border: none; border-radius: 12px; padding: 18px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 4px; -webkit-tap-highlight-color: transparent; }
   .btn-start:active { background: #0F6E56; }
-
-  /* RESULTS */
   .score-card { background: #fff; border: 1px solid #e8e8e8; border-radius: 14px; padding: 24px 16px; text-align: center; }
   .emoji-big { font-size: 52px; margin-bottom: 8px; }
   .score-big { font-size: 44px; font-weight: 800; margin-bottom: 4px; }
@@ -74,11 +67,10 @@
   .results-scroll { max-height: 300px; overflow-y: auto; margin-bottom: 20px; text-align: left; border-top: 1px solid #f0f0f0; padding-top: 12px; }
   .result-row { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; padding: 8px 0; border-bottom: 1px solid #f5f5f5; }
   .result-icon { min-width: 22px; font-size: 16px; }
-  .result-verb { min-width: 72px; font-weight: 700; }
+  .result-verb { min-width: 80px; font-weight: 700; }
   .result-detail { flex: 1; color: #555; font-size: 13px; }
   .result-detail .wrong-answer { color: #A32D2D; }
   .result-detail .right-answer { color: #0F6E56; }
-
   .info-box { background: #f0faf6; border: 1px solid #b2e0d0; border-radius: 10px; padding: 12px 14px; font-size: 13px; color: #0F6E56; margin-bottom: 16px; }
   .dad-msg { background: linear-gradient(135deg, #1a3a2a 0%, #0F6E56 100%); border-radius: 14px; padding: 20px 18px; margin-bottom: 16px; }
   .dad-msg-header { font-size: 13px; font-weight: 700; color: #9FE1CB; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
@@ -96,25 +88,25 @@
       <p>Examen de práctica · Inglés</p>
     </div>
     <div class="dad-msg">
-  <div class="dad-msg-header">⚽ Para Aslan</div>
-  <p class="dad-msg-text">Hijo, este examen lo hice yo para ti. Así como en el fútbol cada entrenamiento te hace mejor jugador, cada cosa que estudias hoy te acerca más a quien quieres ser. Creo en ti con todo mi corazón — y cuando tú también creas en ti mismo, no habrá nada que no puedas lograr. Demuéstrate a ti mismo lo que vales. ¡Tú puedes, campeón! 💪</p>
-  <div class="dad-msg-firma">Con todo mi amor, tu papá 🏆</div>
-</div>
-<div class="info-box">Se te dará el infinitivo y deberás escribir las formas faltantes correctamente.</div>
+      <div class="dad-msg-header">⚽ Para Aslan</div>
+      <p class="dad-msg-text">Hijo, este examen lo hice yo para ti. Así como en el fútbol cada entrenamiento te hace mejor jugador, cada cosa que estudias hoy te acerca más a quien quieres ser. Creo en ti con todo mi corazón — y cuando tú también creas en ti mismo, no habrá nada que no puedas lograr. Demuéstrate a ti mismo lo que vales. ¡Tú puedes, campeón! 💪</p>
+      <div class="dad-msg-firma">Con todo mi amor, tu papá 🏆</div>
+    </div>
+    <div class="info-box">Se te dará el infinitivo y deberás escribir las formas faltantes. Toca 🔊 para escuchar la pronunciación.</div>
     <p style="font-size:13px;color:#666;margin-bottom:10px;font-weight:600;">Elige el modo:</p>
     <div class="mode-selector">
       <button class="mode-btn active" onclick="selectMode('full')" id="btn-full">
         <span class="icon">📋</span>
         <div>
           <div class="mode-title">Examen completo</div>
-          <div class="mode-desc">Los 24 verbos de la lista</div>
+          <div class="mode-desc">Los 71 verbos de la lista</div>
         </div>
       </button>
       <button class="mode-btn" onclick="selectMode('random10')" id="btn-random10">
         <span class="icon">🎲</span>
         <div>
-          <div class="mode-title">Aleatorio (10)</div>
-          <div class="mode-desc">10 verbos distintos cada vez</div>
+          <div class="mode-title">Aleatorio (15)</div>
+          <div class="mode-desc">15 verbos distintos cada vez</div>
         </div>
       </button>
       <button class="mode-btn" onclick="selectMode('pastonly')" id="btn-pastonly">
@@ -131,7 +123,7 @@
   <!-- EXAMEN -->
   <div id="screen-exam" style="display:none;">
     <div class="top-row">
-      <span class="q-counter" id="q-counter">Pregunta 1 de 24</span>
+      <span class="q-counter" id="q-counter">Pregunta 1 de 71</span>
       <span class="timer-badge">⏱ <span id="timer-val">0:00</span></span>
     </div>
     <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-fill" style="width:0%"></div></div>
@@ -184,9 +176,78 @@ const ALL_VERBS = [
   {inf:'find', ps:'found', pp:'found'},
   {inf:'fly', ps:'flew', pp:'flown'},
   {inf:'forget', ps:'forgot', pp:'forgotten'},
+  {inf:'get', ps:'got', pp:'gotten'},
+  {inf:'give', ps:'gave', pp:'given'},
+  {inf:'go', ps:'went', pp:'gone'},
+  {inf:'grow', ps:'grew', pp:'grown'},
+  {inf:'hang', ps:'hung', pp:'hung'},
+  {inf:'have', ps:'had', pp:'had'},
+  {inf:'hear', ps:'heard', pp:'heard'},
+  {inf:'hide', ps:'hid', pp:'hidden'},
+  {inf:'hit', ps:'hit', pp:'hit'},
+  {inf:'hurt', ps:'hurt', pp:'hurt'},
+  {inf:'keep', ps:'kept', pp:'kept'},
+  {inf:'know', ps:'knew', pp:'known'},
+  {inf:'leave', ps:'left', pp:'left'},
+  {inf:'lend', ps:'lent', pp:'lent'},
+  {inf:'let', ps:'let', pp:'let'},
+  {inf:'lose', ps:'lost', pp:'lost'},
+  {inf:'make', ps:'made', pp:'made'},
+  {inf:'mean', ps:'meant', pp:'meant'},
+  {inf:'meet', ps:'met', pp:'met'},
+  {inf:'pay', ps:'paid', pp:'paid'},
+  {inf:'put', ps:'put', pp:'put'},
+  {inf:'read', ps:'read', pp:'read'},
+  {inf:'ride', ps:'rode', pp:'ridden'},
+  {inf:'ring', ps:'rang', pp:'rung'},
+  {inf:'run', ps:'ran', pp:'run'},
+  {inf:'say', ps:'said', pp:'said'},
+  {inf:'see', ps:'saw', pp:'seen'},
+  {inf:'sell', ps:'sold', pp:'sold'},
+  {inf:'send', ps:'sent', pp:'sent'},
+  {inf:'show', ps:'showed', pp:'shown'},
+  {inf:'sing', ps:'sang', pp:'sung'},
+  {inf:'sit', ps:'sat', pp:'sat'},
+  {inf:'sleep', ps:'slept', pp:'slept'},
+  {inf:'speak', ps:'spoke', pp:'spoken'},
+  {inf:'spend', ps:'spent', pp:'spent'},
+  {inf:'stand', ps:'stood', pp:'stood'},
+  {inf:'steal', ps:'stole', pp:'stolen'},
+  {inf:'swim', ps:'swam', pp:'swum'},
+  {inf:'take', ps:'took', pp:'taken'},
+  {inf:'teach', ps:'taught', pp:'taught'},
+  {inf:'tell', ps:'told', pp:'told'},
+  {inf:'think', ps:'thought', pp:'thought'},
+  {inf:'throw', ps:'threw', pp:'thrown'},
+  {inf:'understand', ps:'understood', pp:'understood'},
+  {inf:'wake', ps:'woke', pp:'woken'},
+  {inf:'wear', ps:'wore', pp:'worn'},
+  {inf:'win', ps:'won', pp:'won'},
+  {inf:'write', ps:'wrote', pp:'written'},
 ];
 
 let mode='full', verbs=[], currentIdx=0, results=[], timerInterval=null, startTime=null, pastOnlyMode=false;
+
+// --- SPEECH ---
+function speak(text) {
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.85;
+  u.pitch = 1;
+  // Try to pick an English voice
+  const voices = window.speechSynthesis.getVoices();
+  const engVoice = voices.find(v => v.lang.startsWith('en-') && v.localService) || voices.find(v => v.lang.startsWith('en'));
+  if (engVoice) u.voice = engVoice;
+  window.speechSynthesis.speak(u);
+}
+
+// Load voices early (needed on some browsers)
+if (window.speechSynthesis) {
+  window.speechSynthesis.getVoices();
+  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+}
 
 function selectMode(m){
   mode=m;
@@ -201,7 +262,7 @@ function shuffle(arr){
 }
 
 function startExam(){
-  verbs = mode==='random10' ? shuffle([...ALL_VERBS]).slice(0,10) : shuffle([...ALL_VERBS]);
+  verbs = mode==='random10' ? shuffle([...ALL_VERBS]).slice(0,15) : shuffle([...ALL_VERBS]);
   pastOnlyMode = mode==='pastonly';
   currentIdx=0; results=[];
   document.getElementById('screen-start').style.display='none';
@@ -226,7 +287,10 @@ function renderQuestion(){
 
   let html='<div class="question-card">';
   html+='<div class="verb-label">Infinitivo</div>';
-  html+='<div class="verb-main">'+v.inf+'</div>';
+  html+='<div class="verb-header">';
+  html+='<span class="verb-main">'+v.inf+'</span>';
+  html+='<button class="speak-btn" onclick="speak(\''+v.inf+'\')" title="Escuchar pronunciación">🔊</button>';
+  html+='</div>';
   html+='<div class="fields-col">';
   html+='<div class="field-wrap"><label>Past Simple</label><input type="text" id="inp-ps" placeholder="escribe aquí..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="answer-hint" id="hint-ps"></div></div>';
   if(!pastOnlyMode){
@@ -276,6 +340,16 @@ function checkAnswers(){
     h.textContent=ppOk?'✓ Correcto':'✗ Correcto: '+v.pp;
   }
 
+  // Show answer reveal section with speak buttons
+  const card = document.querySelector('.question-card');
+  let revealHtml = '<div class="answer-reveal">';
+  revealHtml += '<div class="answer-reveal-row"><span class="answer-reveal-label">Past Simple</span><span class="answer-reveal-word">'+v.ps+'</span><button class="speak-btn-sm" onclick="speak(\''+v.ps+'\')">🔊</button></div>';
+  if(!pastOnlyMode){
+    revealHtml += '<div class="answer-reveal-row"><span class="answer-reveal-label">Past Participle</span><span class="answer-reveal-word">'+v.pp+'</span><button class="speak-btn-sm" onclick="speak(\''+v.pp+'\')">🔊</button></div>';
+  }
+  revealHtml += '</div>';
+  card.innerHTML += revealHtml;
+
   results.push({verb:v,psOk,ppOk,psVal,ppVal});
   document.getElementById('btn-check').style.display='none';
   document.getElementById('btn-next').style.display='inline-block';
@@ -313,7 +387,7 @@ function showResults(){
     html+='<span class="result-icon">'+(ok?'✅':'❌')+'</span>';
     html+='<span class="result-verb">'+r.verb.inf+'</span>';
     html+='<span class="result-detail">';
-    if(!r.psOk) html+='<span class="wrong-answer">'+( r.psVal||'—')+' → </span><span class="right-answer">'+r.verb.ps+'</span> &nbsp;';
+    if(!r.psOk) html+='<span class="wrong-answer">'+(r.psVal||'—')+' → </span><span class="right-answer">'+r.verb.ps+'</span> &nbsp;';
     if(!r.ppOk&&!pastOnlyMode) html+='<span class="wrong-answer">'+(r.ppVal||'—')+' → </span><span class="right-answer">'+r.verb.pp+'</span>';
     if(ok) html+='<span class="right-answer">'+r.verb.ps+' · '+r.verb.pp+'</span>';
     html+='</span></div>';
